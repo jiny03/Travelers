@@ -3,10 +3,10 @@ package test;
 import weatherAPI.*;
 import java.time.*;
 
-public class Test {
+public class WeatherTest {
     public static void main(String[] args) {
         WeatherAPI api = new OpenWeatherAPI();
-        String city = "Seoul";
+        String city = "Shanghai";
         LocalDate today = LocalDate.now();
 
         WeatherData data = api.getWeather(city, today);
