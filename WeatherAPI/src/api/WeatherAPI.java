@@ -1,4 +1,4 @@
-package WeatherAPI;
+package api;
 
 import java.time.LocalDate;
 

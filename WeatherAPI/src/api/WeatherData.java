@@ -1,4 +1,4 @@
-package WeatherAPI;
+package api;
 
 public class WeatherData {
     private double temperature;

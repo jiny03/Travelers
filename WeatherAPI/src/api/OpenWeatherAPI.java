@@ -1,4 +1,4 @@
-package WeatherAPI;
+package api;
 
 import com.google.gson.*;
 import java.io.IOException;

@@ -15,5 +15,5 @@ with key from Charles Yang.
 import API_Connect.WeatherAPI.*;
 ```
 The current location of this package is ```
-~/CSCI201-Final-Project/API_Connect/src/WeatherAPI``` 
+~/CSCI201-Final-Project/WeatherAPI``` 
 and if you are using IntelliJ just mark ```~/API_Connect/src``` as module.
