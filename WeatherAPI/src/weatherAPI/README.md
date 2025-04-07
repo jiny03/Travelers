@@ -25,3 +25,6 @@ path just like how you add gson to path. Also, due to
 the use of gson, also add the ```gson-2.9.1.jar``` to
 path, other gson version are not tested but should also
 work.
+
+A simple use case is provided in TestAPI folder as
+```WeatherTest.java``` and please refer to that.
