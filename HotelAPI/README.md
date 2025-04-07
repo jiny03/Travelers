@@ -6,9 +6,9 @@ By Qizhe (Charles) Yang
 
 This is the API for the Hotel API using
 the external API from
-Rapid API(rapidapi.com) and API DOJO(apidojo.net) which
+[Rapid API](rapidapi.com) and [API DOJO](apidojo.net) which
 collects information from Hotels of Expedia(hotels.com)
-and then passing location information to OpenCage(opencagedata.com)
+and then passing location information to [OpenCage](opencagedata.com)
 to return the actual address of hotels of the city searched
 with key from Charles Yang.
 

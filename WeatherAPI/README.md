@@ -6,7 +6,7 @@ By Qizhe (Charles) Yang
 
 This is the API for the Weather API using 
 the external API from 
-Open Weather(https://openweathermap.org) 
+[Open Weather](https://openweathermap.org) 
 with key from Charles Yang.
 
 ## How to use
