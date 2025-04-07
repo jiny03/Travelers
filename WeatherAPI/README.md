@@ -17,7 +17,7 @@ import weatherAPI.*;
 The current location of this package is ```
 ~/CSCI201-Final-Project/WeatherAPI``` 
 and if you are using IntelliJ just mark 
-```~/API_Connect/src``` as module.
+```~/WeatherAPI/src``` as module.
 
 To use it in eclipse, find ```weatherapi.jar``` 
 in the ```WeatherAPI``` folder and add it to class
