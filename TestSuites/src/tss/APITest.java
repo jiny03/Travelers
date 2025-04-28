@@ -27,8 +27,6 @@ public class APITest {
         flightAPI = new BookingAPI();
     }
 
-    // ------------------ Weather API Tests ------------------
-
     @Test
     void testGetWeatherValidCity() {
         WeatherData data = weatherAPI.getWeather("Tokyo", LocalDate.now());
@@ -43,8 +41,6 @@ public class APITest {
         assertNotNull(data, "WeatherData should not be null even for invalid city");
         assertEquals("Unavailable", data.getCondition(), "Condition should be 'Unavailable' for bad city");
     }
-
-    // ------------------ Hotel API Tests ------------------
 
     @Test
     void testGetHotelsValidCity() {
@@ -64,8 +60,6 @@ public class APITest {
         assertTrue(hotels.isEmpty(), "Hotels list should be empty for invalid city");
     }
 
-    // ------------------ Flight API Tests ------------------
-
     @Test
     void testGetFlightsValidRoute() {
         List<FlightData> flights = flightAPI.getFlights("LAX", "JFK", "2025-06-01");
@@ -84,8 +78,6 @@ public class APITest {
         assertNotNull(flights, "Flights list should not be null even for invalid route");
         assertTrue(flights.isEmpty(), "Flights list should be empty for invalid route");
     }
-
-    // ------------------ Integration Tests ------------------
 
     @Test
     void testIntegrationWeatherHotelFlight() {
@@ -107,8 +99,6 @@ public class APITest {
         assertFalse(flights.isEmpty(), "Flights should not be empty for Paris route");
     }
 
-    // ------------------ Regression Tests ------------------
-
     @Test
     void testWeatherAPIRegression() {
         WeatherData data = weatherAPI.getWeather("Seoul", LocalDate.now());
@@ -124,7 +114,7 @@ public class APITest {
 
     @Test
     void testFlightAPIRegression() {
-        List<FlightData> flights = flightAPI.getFlights("SFO", "LHR", "2025-08-01"); // SFO to London
+        List<FlightData> flights = flightAPI.getFlights("SFO", "LHR", "2025-08-01");
         assertNotNull(flights, "Flights should still be fetched correctly after code updates");
     }
 }
