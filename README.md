@@ -1,5 +1,5 @@
 ### USC Spring 2025 CSCI201 Final Project - Team 4
-![USC logo](./images/SC.png)
+![USC logo](images/SC.png)
 
 ## Proposal
 A group travel planner web app (optimized for Chrome) 
