@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote on Proposal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="vote-container">
+        <h1>Vote on Proposal #1</h1>
+
+        <label for="field-select">Choose a field to vote for:</label>
+        <select id="field-select">
+            <option value="Location">Location</option>
+            <option value="Cost">Cost</option>
+            <option value="Activities">Activities</option>
+            <option value="Date">Date</option>
+        </select>
+
+        <button onclick="submitVote()">Vote</button>
+
+        <div id="response" class="response-box"></div>
+    </div>
+
+    <script src="vote.js"></script>
+</body>
+</html>
