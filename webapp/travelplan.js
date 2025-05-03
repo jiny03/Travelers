@@ -128,11 +128,9 @@ function updateTravelPlan() {
     
     if (!planTitle) {
         document.getElementById('validation-message-title').style.display = 'block';
-        document.getElementById('validation-img-title').style.display = 'block';
         return;
     } else {
         document.getElementById('validation-message-title').style.display = 'none';
-        document.getElementById('validation-img-title').style.display = 'none';
     }
 
     const saveButton = document.getElementById('saveButton');
@@ -186,6 +184,8 @@ function updateTravelPlan() {
 }
 
 function createTravelPlan() {
+	const username = localStorage.getItem("username");
+
     const groupID = document.getElementById('groupID').value;
     const planTitle = document.getElementById('planTitle').value.trim();
     const planDescription = document.getElementById('planDescription').value.trim();
@@ -194,11 +194,9 @@ function createTravelPlan() {
     
     if (!planTitle) {
         document.getElementById('validation-message-title').style.display = 'block';
-        document.getElementById('validation-img-title').style.display = 'block';
         return;
     } else {
         document.getElementById('validation-message-title').style.display = 'none';
-        document.getElementById('validation-img-title').style.display = 'none';
     }
     
     const saveButton = document.getElementById('saveButton');
@@ -211,7 +209,8 @@ function createTravelPlan() {
         "planTitle": planTitle,
         "planDescription": planDescription,
         "location": location,
-        "costEstimate": costEstimate
+        "costEstimate": costEstimate,
+		"username": username
     };
     
     fetch(url, {

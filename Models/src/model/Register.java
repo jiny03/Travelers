@@ -1,4 +1,4 @@
-package finalProject;
+package model;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -8,20 +8,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-//import jakarta.servlet.ServletException;
-//import jakarta.servlet.annotation.WebServlet;
-//import jakarta.servlet.http.HttpServlet;
-//import jakarta.servlet.http.HttpServletRequest;
-//import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-@WebServlet("/Login")
-public class Login extends HttpServlet {
+@WebServlet("/Register")
+public class Register extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -39,18 +33,22 @@ public class Login extends HttpServlet {
 
             // insert password for sql database at ___
             conn = DriverManager
-                    .getConnection("jdbc:mysql://localhost/csci201_finalProject?user=root&password=____");
+                    .getConnection("jdbc:mysql://localhost/csci201_final?user=root&password=root");
 
-            String sqlStatement = "SELECT * FROM users WHERE username = ? AND password = ? ";
+            String sqlStatement = "SELECT * FROM user WHERE username = ?";
             ps = conn.prepareStatement(sqlStatement);
             ps.setString(1, username);
-            ps.setString(2, password);
 
             rs = ps.executeQuery();
             if (rs.next()) {
-                out.println("valid");
-            } else {
                 out.println("invalid");
+            } else {
+                out.println("valid");
+                sqlStatement = "INSERT INTO users (username, password) VALUES (?, ?)";
+                ps = conn.prepareStatement(sqlStatement);
+                ps.setString(1, username);
+                ps.setString(2, password);
+                ps.executeUpdate();
             }
             System.out.println();
 

@@ -14,6 +14,7 @@ import com.google.gson.JsonParser;
 
 import model.QueryTravelPlan;
 import model.TravelPlan;
+import model.QueryUser;
 
 @WebServlet("/createTravelPlan")
 public class CreateTravelPlanServlet extends HttpServlet {
@@ -37,6 +38,7 @@ public class CreateTravelPlanServlet extends HttpServlet {
             int groupID = jsonObject.get("groupID").getAsInt();
             String planTitle = jsonObject.get("planTitle").getAsString();
             String planDescription = jsonObject.get("planDescription").getAsString();
+            String username = jsonObject.get("username").getAsString();
             String location = null;
             double costEstimate = 0.0;
             
@@ -48,8 +50,8 @@ public class CreateTravelPlanServlet extends HttpServlet {
                 costEstimate = jsonObject.get("costEstimate").getAsDouble();
             }
             
-            //user id
-            int ownerID = 1;
+            QueryUser queryUser = new QueryUser();
+            int ownerID = queryUser.getUserId(username);
             QueryTravelPlan queryTP = new QueryTravelPlan();
             boolean success = queryTP.createTravelPlan(groupID, ownerID, planTitle, planDescription, 
                                                       location, costEstimate);
