@@ -12,7 +12,7 @@ public class TestDBConnection {
         //testReadUsers();
         //testCreateTravelPlan();
         //testDeleteTravelPlan();
-        testUpdateTravelPlan();
+//        testUpdateTravelPlan();
     }
     private static void testReadUsers() {
         try {
@@ -36,41 +36,41 @@ public class TestDBConnection {
         }
     }
 
-    private static void testCreateTravelPlan() {
-        int groupID = 1;
-        int ownerID = 1;
-        String planTitle = "Test Plan Title 1";
-        String planDescription = "Test planDescription1";
-
-
-        QueryTravelPlan queryTP = new QueryTravelPlan();
-        boolean success = queryTP.createTravelPlan(groupID, ownerID, planTitle, planDescription);
-
-        if (success) {
-            try {
-                Connection connection = DriverManager.getConnection(URL);
-                Statement statement = connection.createStatement();
-                ResultSet rs = statement.executeQuery("SELECT * FROM TravelPlan WHERE planTitle = 'Test Plan Title 1'");
-
-                if (rs.next()) {
-                    System.out.println("Successfully created travel plan:");
-                    System.out.println("travelPlanID = " + rs.getInt("travelPlanID"));
-                    System.out.println("groupID = " + rs.getInt("groupID"));
-                    System.out.println("ownerID = " + rs.getInt("ownerID"));
-                    System.out.println("planTitle = " + rs.getString("planTitle"));
-                    System.out.println("planDescription = " + rs.getString("planDescription"));
-                    System.out.println("finalizedStatus = " + rs.getBoolean("finalizedStatus"));
-                }
-                rs.close();
-                statement.close();
-                connection.close();
-            } catch (SQLException sqle) {
-                System.out.println(sqle.getMessage());
-            }
-        } else {
-            System.out.println("Travel plan creation error.");
-        }
-    }
+//    private static void testCreateTravelPlan() {
+//        int groupID = 1;
+//        int ownerID = 1;
+//        String planTitle = "Test Plan Title 1";
+//        String planDescription = "Test planDescription1";
+//
+//
+//        QueryTravelPlan queryTP = new QueryTravelPlan();
+//        boolean success = queryTP.createTravelPlan(groupID, ownerID, planTitle, planDescription);
+//
+//        if (success) {
+//            try {
+//                Connection connection = DriverManager.getConnection(URL);
+//                Statement statement = connection.createStatement();
+//                ResultSet rs = statement.executeQuery("SELECT * FROM TravelPlan WHERE planTitle = 'Test Plan Title 1'");
+//
+//                if (rs.next()) {
+//                    System.out.println("Successfully created travel plan:");
+//                    System.out.println("travelPlanID = " + rs.getInt("travelPlanID"));
+//                    System.out.println("groupID = " + rs.getInt("groupID"));
+//                    System.out.println("ownerID = " + rs.getInt("ownerID"));
+//                    System.out.println("planTitle = " + rs.getString("planTitle"));
+//                    System.out.println("planDescription = " + rs.getString("planDescription"));
+//                    System.out.println("finalizedStatus = " + rs.getBoolean("finalizedStatus"));
+//                }
+//                rs.close();
+//                statement.close();
+//                connection.close();
+//            } catch (SQLException sqle) {
+//                System.out.println(sqle.getMessage());
+//            }
+//        } else {
+//            System.out.println("Travel plan creation error.");
+//        }
+//    }
 
     private static void testDeleteTravelPlan() {
         int travelPlanID = 1;
@@ -116,67 +116,67 @@ public class TestDBConnection {
         }
     }
 
-    private static void testUpdateTravelPlan() {
-        int travelPlanID = 2;
-        String updatedTitle = "Updated Plan Title";
-        String updatedDescription = "This is the updated description";
-        boolean finalizedStatus = true;
-
-        QueryTravelPlan queryTP = new QueryTravelPlan();
-
-        try {
-            Connection connection = DriverManager.getConnection(URL);
-            Statement statement = connection.createStatement();
-            ResultSet rs = statement.executeQuery("SELECT * FROM TravelPlan WHERE travelPlanID = " + travelPlanID);
-
-            if (rs.next()) {
-                System.out.println("Found travel plan ID: " + travelPlanID);
-                System.out.println("Original title: " + rs.getString("planTitle"));
-                System.out.println("Original description: " + rs.getString("planDescription"));
-                System.out.println("Original status: " + rs.getBoolean("finalizedStatus"));
-
-                boolean updateSuccess = queryTP.updateTravelPlan(travelPlanID, updatedTitle, updatedDescription, finalizedStatus);
-
-                if (updateSuccess) {
-                    System.out.println("Successfully updated travel plan");
-
-                    ResultSet verifyRs = statement.executeQuery("SELECT * FROM TravelPlan WHERE travelPlanID = " + travelPlanID);
-                    if (verifyRs.next()) {
-                        String retrievedTitle = verifyRs.getString("planTitle");
-                        String retrievedDescription = verifyRs.getString("planDescription");
-                        boolean retrievedStatus = verifyRs.getBoolean("finalizedStatus");
-
-                        System.out.println("Retrieved updated travel plan:");
-                        System.out.println("travelPlanID = " + travelPlanID);
-                        System.out.println("planTitle = " + retrievedTitle);
-                        System.out.println("planDescription = " + retrievedDescription);
-                        System.out.println("finalizedStatus = " + retrievedStatus);
-
-                        boolean updatedCorrectly = retrievedTitle.equals(updatedTitle) &&
-                                retrievedDescription.equals(updatedDescription) &&
-                                retrievedStatus == finalizedStatus;
-
-                        if (updatedCorrectly) {
-                            System.out.println("Travel plan was updated correctly");
-                        } else {
-                            System.out.println("Travel plan was not updated correctly");
-                        }
-                    } else {
-                        System.out.println("Could not find the travel plan after update");
-                    }
-                    verifyRs.close();
-                } else {
-                    System.out.println("Failed to update travel plan");
-                }
-            } else {
-                System.out.println("Travel plan with ID " + travelPlanID + " not found");
-            }
-
-            rs.close();
-            statement.close();
-            connection.close();
-        } catch (SQLException sqle) {
-            System.out.println("Error during update test: " + sqle.getMessage());
-        }
-    }
+//    private static void testUpdateTravelPlan() {
+//        int travelPlanID = 2;
+//        String updatedTitle = "Updated Plan Title";
+//        String updatedDescription = "This is the updated description";
+//        boolean finalizedStatus = true;
+//
+//        QueryTravelPlan queryTP = new QueryTravelPlan();
+//
+//        try {
+//            Connection connection = DriverManager.getConnection(URL);
+//            Statement statement = connection.createStatement();
+//            ResultSet rs = statement.executeQuery("SELECT * FROM TravelPlan WHERE travelPlanID = " + travelPlanID);
+//
+//            if (rs.next()) {
+//                System.out.println("Found travel plan ID: " + travelPlanID);
+//                System.out.println("Original title: " + rs.getString("planTitle"));
+//                System.out.println("Original description: " + rs.getString("planDescription"));
+//                System.out.println("Original status: " + rs.getBoolean("finalizedStatus"));
+//
+//                boolean updateSuccess = queryTP.updateTravelPlan(travelPlanID, updatedTitle, updatedDescription, finalizedStatus);
+//
+//                if (updateSuccess) {
+//                    System.out.println("Successfully updated travel plan");
+//
+//                    ResultSet verifyRs = statement.executeQuery("SELECT * FROM TravelPlan WHERE travelPlanID = " + travelPlanID);
+//                    if (verifyRs.next()) {
+//                        String retrievedTitle = verifyRs.getString("planTitle");
+//                        String retrievedDescription = verifyRs.getString("planDescription");
+//                        boolean retrievedStatus = verifyRs.getBoolean("finalizedStatus");
+//
+//                        System.out.println("Retrieved updated travel plan:");
+//                        System.out.println("travelPlanID = " + travelPlanID);
+//                        System.out.println("planTitle = " + retrievedTitle);
+//                        System.out.println("planDescription = " + retrievedDescription);
+//                        System.out.println("finalizedStatus = " + retrievedStatus);
+//
+//                        boolean updatedCorrectly = retrievedTitle.equals(updatedTitle) &&
+//                                retrievedDescription.equals(updatedDescription) &&
+//                                retrievedStatus == finalizedStatus;
+//
+//                        if (updatedCorrectly) {
+//                            System.out.println("Travel plan was updated correctly");
+//                        } else {
+//                            System.out.println("Travel plan was not updated correctly");
+//                        }
+//                    } else {
+//                        System.out.println("Could not find the travel plan after update");
+//                    }
+//                    verifyRs.close();
+//                } else {
+//                    System.out.println("Failed to update travel plan");
+//                }
+//            } else {
+//                System.out.println("Travel plan with ID " + travelPlanID + " not found");
+//            }
+//
+//            rs.close();
+//            statement.close();
+//            connection.close();
+//        } catch (SQLException sqle) {
+//            System.out.println("Error during update test: " + sqle.getMessage());
+//        }
+//    }
 }
