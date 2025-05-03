@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Vote on Proposal</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Plan Voting</title>
+    <link rel="stylesheet" href="voting.css">
 </head>
 <body>
-    <div class="vote-container">
-        <h1>Vote on Proposal #1</h1>
+    <div class="container">
+        <h1>Vote for a Travel Plan Proposal</h1>
 
-        <label for="field-select">Choose a field to vote for:</label>
-        <select id="field-select">
-            <option value="Location">Location</option>
-            <option value="Cost">Cost</option>
-            <option value="Activities">Activities</option>
-            <option value="Date">Date</option>
-        </select>
+        <div class="select-container">
+            <label for="planSelect">Choose a Travel Plan:</label>
+            <select id="planSelect" disabled>
+                <option value="">Select a travel plan...</option>
+            </select>
+        </div>
 
-        <button onclick="submitVote()">Vote</button>
+        <div id="proposalsContainer" class="proposals-container"></div>
 
-        <div id="response" class="response-box"></div>
+        <p id="message"></p>
     </div>
 
     <script src="vote.js"></script>
