@@ -1,3 +1,4 @@
+DROP DATABASE csci201_final;
 CREATE DATABASE csci201_final;
 USE csci201_final;
 
@@ -30,31 +31,13 @@ CREATE TABLE TravelPlan (
     groupID INT,
     ownerID INT,
     planTitle VARCHAR(255) NOT NULL,
+    location TEXT,
     planDescription TEXT,
     dateCreated DATETIME DEFAULT CURRENT_TIMESTAMP,
+    costEstimate TEXT,
     finalizedStatus TINYINT DEFAULT 0,
     FOREIGN KEY (groupID) REFERENCES Group_(groupID) ON DELETE CASCADE,
     FOREIGN KEY (ownerID) REFERENCES User(userID) ON DELETE SET NULL
-);
-
-CREATE TABLE Location (
-    locationID INT AUTO_INCREMENT PRIMARY KEY,
-    travelPlanID INT,
-    address VARCHAR(255) NOT NULL,
-    startDate DATE,
-    endDate DATE,
-    weatherInfo VARCHAR(255),
-    costEstimate DECIMAL(10,2),
-    FOREIGN KEY (travelPlanID) REFERENCES TravelPlan(travelPlanID) ON DELETE CASCADE
-);
-
-CREATE TABLE Activity (
-    activityID INT AUTO_INCREMENT PRIMARY KEY,
-    locationID INT,
-    activityName VARCHAR(255) NOT NULL,
-    activityDescription TEXT,
-    estimatedCost DECIMAL(10,2),
-    FOREIGN KEY (locationID) REFERENCES Location(locationID) ON DELETE CASCADE
 );
 
 CREATE TABLE Comment (

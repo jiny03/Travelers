@@ -1,8 +1,8 @@
 package model;
 
-import java.sql.Timestamp;
+import java.sql.*;
 
-public class TravelPlan{
+public class TravelPlan {
     private int travelPlanID;
     private int groupID;
     private int ownerID;
@@ -10,6 +10,9 @@ public class TravelPlan{
     private String planDescription;
     private Timestamp dateCreated;
     private boolean finalizedStatus;
+    
+    private String location;
+    private double costEstimate;
 
     public TravelPlan(int groupID, int ownerID, String planTitle, String planDescription) {
         this.groupID = groupID;
@@ -18,6 +21,7 @@ public class TravelPlan{
         this.planDescription = planDescription;
         this.finalizedStatus = false;
     }
+    
     public int getTravelPlanID() {
         return travelPlanID;
     }
@@ -73,6 +77,23 @@ public class TravelPlan{
     public void setFinalizedStatus(boolean finalizedStatus) {
         this.finalizedStatus = finalizedStatus;
     }
+    
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public double getCostEstimate() {
+        return costEstimate;
+    }
+
+    public void setCostEstimate(double costEstimate) {
+        this.costEstimate = costEstimate;
+    }
+    
     @Override
     public String toString() {
         return "model.TravelPlan{" +
@@ -83,6 +104,8 @@ public class TravelPlan{
                 ", planDescription='" + planDescription + '\'' +
                 ", dateCreated=" + dateCreated +
                 ", finalizedStatus=" + finalizedStatus +
+                ", location='" + location + '\'' +
+                ", costEstimate=" + costEstimate +
                 '}';
     }
 }
